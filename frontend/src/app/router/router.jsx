@@ -1,0 +1,38 @@
+import { createBrowserRouter } from "react-router";
+import Layout from "../layout/Layout";
+import NotFoundPage from "../../pages/NotFoundPage";
+import PostsPages from "../../pages/PostsPages";
+import DetailPostPage from "../../pages/DetailPostPage";
+import RegisterPage from "../../pages/RegisterPage";
+import AuthPage from "../../pages/AuthPage";
+
+const router = createBrowserRouter([
+    {
+        path: '/',
+        element: <Layout />,
+        children: [
+            {
+                path: '*',
+                element: <NotFoundPage />
+            },
+            {
+                path: '/',
+                element: <PostsPages />
+            },
+            {
+                path: '/posts/:id',
+                element: <DetailPostPage />
+            },
+            {
+                path: '/register',
+                element: <RegisterPage />
+            },
+            {
+                path: '/login',
+                element: <AuthPage />
+            }
+        ]
+    }
+])
+
+export default router
