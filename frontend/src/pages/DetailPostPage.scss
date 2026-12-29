@@ -1,0 +1,210 @@
+@use "../shared/abstracts" as *;
+
+.detail-wrapper {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-text;
+  font-family: $font-family;
+}
+
+.detail-page {
+  @include container;
+  padding-block: 28px;
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 24px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-main {
+  @include flex-column;
+  gap: 20px;
+}
+
+.back-btn {
+  @include flex;
+  gap: 10px;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: $color-text;
+  font-size: $font-size-h3;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.detail-card {
+  background-color: $color-panel;
+  border: 1px solid $color-line;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.detail-header {
+  @include flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detail-content {
+  margin: 0 0 22px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: $color-text;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  .hashtag {
+    color: $color-accent;
+  }
+}
+
+.detail-footer {
+  @include flex-between;
+  padding-top: 14px;
+  border-top: 1px solid $color-line;
+}
+
+.detail-actions {
+  @include flex;
+  gap: 18px;
+}
+
+.action-stat {
+  @include flex;
+  gap: 6px;
+  color: $color-muted;
+  font-size: 14px;
+}
+
+.share-btn {
+  @include flex;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: $color-muted;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: $color-accent;
+    background-color: rgba($color-accent, 0.1);
+  }
+}
+.detail-comments {
+  @include flex-column;
+  gap: 14px;
+}
+
+.comments-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.comments-empty {
+  margin: 0;
+  font-size: 13px;
+  color: $color-muted;
+}
+
+.comment-box {
+  background-color: $color-panel;
+  border: 1px solid $color-line;
+  border-radius: 16px;
+  padding: 16px;
+  @include flex-column;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+
+  &:focus-within {
+    border-color: $color-accent;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 84px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    color: $color-text;
+    font-family: $font-family;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+
+    &::placeholder {
+      color: $color-muted;
+    }
+  }
+
+  &__bottom {
+    @include flex;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+}
+
+.char-counter {
+  font-size: 12px;
+  color: $color-muted;
+}
+
+.send-btn {
+  @include flex;
+  gap: 6px;
+  background-color: $color-primary;
+  color: $color-text;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-accent;
+    color: $color-bg;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.login-box {
+  background-color: $color-panel;
+  border: 1px solid $color-line;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.comments-list {
+  @include flex-column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.comment-item {
+  background-color: $color-panel;
+  border: 1px solid $color-line;
+  border-radius: 14px;
+  padding: 16px;
+  @include flex-column;
+  gap: 8px;
+}

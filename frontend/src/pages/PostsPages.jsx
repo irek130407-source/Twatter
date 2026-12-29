@@ -21,7 +21,8 @@ export default function PostsPages() {
     try {
       setLoading(true);
       const res = await axiosinstance.get("/api/posts");
-      setPosts(res.data);
+      setPosts(Array.isArray(res.data) ? res.data : []);
+
     } catch (error) {
       console.error(error);
     } finally {
