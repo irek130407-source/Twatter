@@ -17,13 +17,13 @@ class AuthStorage {
 
   getUser() {
     const user = localStorage.getItem('user');
-    if (!user) return null;
+    if (!user) return { role: 'guard' };
 
     try {
       return JSON.parse(user);
     } catch {
       this.clear();
-      return null;
+      return { role: 'guard' };
     }
   }
 
