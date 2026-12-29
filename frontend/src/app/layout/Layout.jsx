@@ -1,10 +1,14 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { NavLink, Outlet } from 'react-router'
-import axios from 'axios'
+import { axiosinstance } from '../../shared/axiosInstance/axiosInstance'
 
 function Layout() {
     useEffect(() => {
-        axios.post('')
+        axiosinstance.post('/api/auth/login', { email: 'boris@example.com', password: 'user123' }).then((data) => {
+            localStorage.setItem('user', JSON.stringify(data.data.user))
+            localStorage.setItem('accessToken', data.data.accessToken)
+            localStorage.setItem('refreshToken', data.data.refreshToken)
+        })
     }, [])
     
     return (
