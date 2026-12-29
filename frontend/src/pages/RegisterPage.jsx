@@ -1,9 +1,9 @@
-import React from 'react'
+import RegisterForm from "../features/Auth/ui/RegisterForm"
 
 function RegisterPage() {
     return (
         <div>
-
+            <RegisterForm/>
         </div>
     )
 }
