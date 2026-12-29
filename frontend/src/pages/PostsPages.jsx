@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { axiosinstance } from "../shared/axiosInstance/axiosInstance";
 import { useAuth } from "../features/AuthProvider/context/AuthContext";
+import { PopularPosts } from "../widgets/PopularPost/PopularPost";
+import { AlabugaPeople } from "../widgets/AlabugaPeople/AlabugaPeople";
 import "./PostsPages.scss";
 
 export default function PostsPages() {
@@ -272,51 +274,10 @@ export default function PostsPages() {
             ))
           )}
         </div>
-        <aside className="sidebar-column">
-          <div className="sidebar-box">
-            <h3>Самые популярные</h3>
-            <div className="popular-list">
-              {popularPosts.map((post, index) => (
-                <div
-                  key={post.id}
-                  className="popular-item"
-                  onClick={() => navigate(`/posts/${post.id}`)}
-                >
-                  <span className="popular-rank">{index + 1}</span>
-                  <div className="popular-info">
-                    <div className="popular-author">{post.author?.name}</div>
-                    <p className="popular-text">{post.content}</p>
-                    <div className="popular-stats">
-                      Лайки · {post.likesCount || 0} &nbsp; Комментарии ·{" "}
-                      {post.commentsCount || 0}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="sidebar-box">
-            <h3>Люди и гости Алабуги</h3>
-            <div className="people-list">
-              {peopleList.map((person) => (
-                <div key={person.id} className="person-item">
-                  <div className="avatar">{getInitials(person.name)}</div>
-                  <div className="person-info">
-                    <span className="person-name">{person.name}</span>
-                    <span className="person-role">{person.role}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="all-people-btn"
-              onClick={() => alert("Раздел со всеми участниками в разработке")}
-            >
-              Все 11 человек
-            </button>
-          </div>
-        </aside>
+       <aside className="sidebar-column">
+        <PopularPosts posts={posts} />
+        <AlabugaPeople />
+      </aside>
       </div>
     </div>
   );
