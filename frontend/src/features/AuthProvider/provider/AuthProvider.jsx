@@ -1,0 +1,21 @@
+import React, { useState } from 'react'
+import { AuthContext } from '../context/AuthContext'
+import { authStorage } from '../../../shared/lib/storage/authStorage'
+
+function AuthProvider({ children }) {
+    const [user, setUser] = useState(authStorage.getUser)
+    
+    const setActualyUser = (user) => {
+        authStorage.setUser(user)
+        setUser(user)
+    }
+    
+    const value = {
+        setActualyUser,
+        user
+    }
+    
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+export default AuthProvider
