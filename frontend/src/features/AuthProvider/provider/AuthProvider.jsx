@@ -1,11 +1,19 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { AuthContext } from '../context/AuthContext'
 import { authStorage } from '../../../shared/lib/storage/authStorage'
 
 function AuthProvider({ children }) {
     const [user, setUser] = useState(authStorage.getUser)
     
+    useEffect(() => [
+        setUser(() => authStorage.getUser)
+    ], [])
+    
     const setActualyUser = (user) => {
+        if (user.name && user.email && user.id) {
+            user.role = 'user'
+        }
+        
         authStorage.setUser(user)
         setUser(user)
     }

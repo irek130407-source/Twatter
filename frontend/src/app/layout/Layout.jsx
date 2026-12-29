@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 import { axiosinstance } from '../../shared/axiosInstance/axiosInstance';
 import { authStorage } from '../../shared/lib/storage/authStorage';
-import Header from '../../components/Header';
+import Header from '../../widgets/Header/ui/Header';
 import { useAuth } from '../../features/AuthProvider/context/AuthContext';
 
 function Layout() {
-  const { user } = useAuth()
+  const { setActualyUser, user } = useAuth()
   
   useEffect(() => {
     axiosinstance
@@ -16,7 +16,7 @@ function Layout() {
           accessToken: data.accessToken,
           refreshToken: data.refreshToken,
         });
-        authStorage.setUser(data.user);
+        setActualyUser(data.user);
       });
   }, []);
 
