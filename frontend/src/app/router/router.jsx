@@ -10,6 +10,7 @@ const router = createBrowserRouter([
     {
         path: '/',
         element: <Layout />,
+        errorElement: <NotFoundPage/>,
         children: [
             {
                 path: '/',
@@ -26,12 +27,12 @@ const router = createBrowserRouter([
             {
                 path: '/login',
                 element: <AuthPage />
-            },
-            {
-                path: '*',
-                element: <NotFoundPage />
             }
         ]
+    },
+    {
+        path: '*',
+        element: <NotFoundPage />
     }
 ])
 

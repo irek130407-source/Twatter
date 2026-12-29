@@ -1,0 +1,74 @@
+@use '../shared/abstracts' as *;
+
+.not-found {
+  @include flex-center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 16px;
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.48;
+  text-align: center;
+
+  &__card {
+    box-sizing: border-box;
+    width: min(100%, 420px);
+    padding: 36px clamp(20px, 5vw, 36px);
+    background: $color-panel;
+    border: 1px solid $color-line;
+    border-radius: 16px;
+  }
+
+  &__code {
+    @include flex-center;
+    gap: 0.06em;
+    color: $color-accent;
+    font-size: clamp(72px, 18vw, 104px);
+    font-weight: 800;
+    line-height: 1;
+
+    img {
+      width: 0.72em;
+      height: 0.72em;
+      border-radius: 50%;
+      background: white;
+    }
+  }
+
+  h2 {
+    margin: 20px 0 8px;
+    font-size: $font-size-h2;
+  }
+
+  p {
+    max-width: 32ch;
+    margin: 0 auto 24px;
+    color: $color-muted;
+    text-wrap: balance;
+  }
+
+  &__link {
+    @include flex-center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: $color-primary;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: #536ae1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 3px;
+    }
+  }
+}

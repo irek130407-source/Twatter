@@ -1,0 +1,109 @@
+@use '../../../shared/abstracts' as *;
+
+.register-form {
+  @include flex-column;
+  box-sizing: border-box;
+  width: min(420px, 92%);
+  margin: 8vh auto;
+  padding: clamp(16px, 5vw, 24px);
+  color-scheme: dark;
+  background: $color-panel;
+  border: 1px solid $color-line;
+  border-radius: 16px;
+  color: $color-text;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.48;
+
+  h2 {
+    margin: 0;
+    font-size: $font-size-h2;
+  }
+
+  label {
+    margin: 14px 0 5px;
+  }
+
+  input {
+    min-width: 0;
+    padding: 11px;
+    background: $color-bg;
+    border: 1px solid $color-line;
+    border-radius: 10px;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+      color: $color-muted;
+    }
+
+    &:hover {
+      border-color: $color-muted;
+    }
+
+    &:focus {
+      border-color: $color-accent;
+      outline: 1px solid $color-accent;
+    }
+
+    &:has(+ p:not(.register-form__error)) {
+      border-color: #ff8499;
+    }
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #ff8499;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .register-form__error {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ff849914;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+
+  button {
+    @include flex-center;
+    margin: 18px 0;
+    padding: 9px 16px;
+    background: $color-primary;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover:not(:disabled) {
+      background: #536ae1;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+  }
+
+  a {
+    align-self: flex-start;
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover {
+      color: white;
+    }
+  }
+}
