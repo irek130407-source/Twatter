@@ -1,0 +1,43 @@
+@use "../../shared/abstracts" as *;
+
+.people-list {
+  @include flex-column;
+  gap: 14px;
+}
+
+.person-item {
+  @include flex;
+  gap: 12px;
+}
+
+.person-info {
+  @include flex-column;
+  gap: 2px;
+
+  .person-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  .person-role {
+    font-size: 12px;
+    color: $color-muted;
+  }
+}
+
+.all-people-btn {
+  margin-top: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: $color-accent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
