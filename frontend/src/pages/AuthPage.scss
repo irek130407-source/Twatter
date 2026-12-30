@@ -1,0 +1,96 @@
+@use '../shared/abstracts' as *;
+
+.auth {
+  box-sizing: border-box;
+  width: min(420px, 92%);
+  margin: clamp(24px, 8vh, 80px) auto;
+  padding: clamp(20px, 5vw, 30px);
+  border: 1px solid $color-line;
+  border-radius: 20px;
+  background: $color-panel;
+  box-shadow: 0 16px 40px #0002;
+
+  h2 {
+    margin: 0 0 22px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  form {
+    @include flex-column;
+    gap: 16px;
+  }
+
+  label {
+    @include flex-column;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  input {
+    min-width: 0;
+    padding: 11px 14px;
+    font: 400 16px/1.5 $font-family;
+    background: $color-bg;
+    color: inherit;
+    border: 1px solid $color-line;
+    border-radius: 12px;
+
+    &:hover {
+      border-color: $color-muted;
+    }
+
+    &:focus {
+      outline: 1px solid $color-accent;
+      border-color: $color-accent;
+    }
+  }
+
+  [role='alert'] {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ff849914;
+    color: #ff99aa;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .primary {
+    min-height: 46px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    background: $color-primary;
+    font: 600 15px $font-family;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #5266d6;
+    }
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.6;
+    }
+  }
+
+  a {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+}
