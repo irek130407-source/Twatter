@@ -1,4 +1,3 @@
-import React from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../../../features/AuthProvider/context/AuthContext'
 import '../style/header.scss'

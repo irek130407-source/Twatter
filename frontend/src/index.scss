@@ -1,0 +1,109 @@
+@use './shared/abstracts' as *;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    background: $color-bg;
+    color: $color-text;
+    font-family: $font-family;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 76px;
+    accent-color: $color-primary;
+  }
+
+  body {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: 1.5;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, figure {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: $font-size-h2;
+  }
+
+  h3 {
+    font-size: $font-size-h3;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: $color-accent;
+    text-underline-offset: 3px;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button:enabled, select:enabled {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  input, textarea, select {
+    min-width: 0;
+    max-width: 100%;
+    caret-color: $color-accent;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: $color-muted;
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: white;
+    background: $color-primary;
+  }
+
+  @media (max-width: 680px) {
+    html {
+      scroll-padding-top: 112px;
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
+}

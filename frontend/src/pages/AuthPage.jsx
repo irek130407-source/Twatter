@@ -1,65 +1,77 @@
-import React, { useState } from "react";
-import "./AuthPage.scss"
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import axios from "axios";
+import { authStorage } from "../shared/lib/storage/authStorage";
+import { useAuth } from "../features/AuthProvider/context/AuthContext";
+import "./AuthPage.scss";
 
-async function loginRequest(body) {
-  const base = document.querySelector("meta[name=api]")?.content || "";
-  const res = await fetch(`${base}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data?.user || !data.accessToken || !data.refreshToken) {
-    throw new Error(data?.error || "Такой учетной записи не существует");
-  }
-  const tokens = { accessToken: data.accessToken, refreshToken: data.refreshToken };
-  sessionStorage.setItem(`tvabuga:${base}`, JSON.stringify(tokens));
-  return data;
-}
-
-export default function AuthPage({ onLogin, tell } = {}) {
+export default function AuthPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const show = tell || setError;
+  const { setActualyUser } = useAuth();
+  const navigate = useNavigate();
 
-  const fields = [
-    { name: "login", label: "Логин", autoComplete: "username" },
-    { name: "password", label: "Пароль", type: "password", minLength: 6, autoComplete: "current-password" },
-  ];
-
-  const onSubmit = async (e) => {
+  async function onSubmit(e) {
     e.preventDefault();
     setError("");
-    const f = Object.fromEntries(new FormData(e.target));
-
     setBusy(true);
+
     try {
-      const data = await loginRequest({ login: f.login.trim(), password: f.password });
-      if (onLogin) return onLogin(data.user, data);
-      location.hash = "feed";
-      location.reload();
+      const body = Object.fromEntries(new FormData(e.currentTarget));
+
+      const { data } = await axios.post(
+        "/api/auth/login",
+        body,
+        { baseURL: import.meta.env.VITE_BASE_URL }
+      );
+
+      authStorage.setTokens(data);
+      setActualyUser(data.user);
+      navigate("/");
     } catch (err) {
-      show(err.message);
+      setError(
+        err.response?.status === 401
+          ? "Неверная почта или пароль"
+          : "Ошибка авторизации"
+      );
     } finally {
       setBusy(false);
     }
-  };
+  }
 
   return (
     <article className="auth">
       <h2>Вход в Твабугу</h2>
+
       <form onSubmit={onSubmit}>
-        {fields.map(({ label, ...props }) => (
-          <label key={props.name}>
-            {label}
-            <input {...props} autoCapitalize="none" required />
-          </label>
-        ))}
+        <label>
+          Электронная почта
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+          />
+        </label>
+
+        <label>
+          Пароль
+          <input
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
+        </label>
+
         {error && <p role="alert">{error}</p>}
-        <button disabled={busy} className="primary">Войти</button>
+
+        <button className="primary" disabled={busy}>
+          {busy ? "Входим..." : "Войти"}
+        </button>
       </form>
-      <a href="#register">Зарегистрироваться</a>
+
+      <Link to="/register">Зарегистрироваться</Link>
     </article>
   );
 }
- 
