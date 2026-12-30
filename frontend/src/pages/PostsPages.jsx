@@ -22,7 +22,6 @@ export default function PostsPages() {
       setLoading(true);
       const res = await axiosinstance.get("/api/posts");
       setPosts(Array.isArray(res.data) ? res.data : []);
-
     } catch (error) {
       console.error(error);
     } finally {
@@ -33,7 +32,7 @@ export default function PostsPages() {
   useEffect(() => {
     axiosinstance
       .get("/api/posts")
-      .then((res) => setPosts(res.data))
+      .then((res) => setPosts(Array.isArray(res.data) ? res.data : []))
       .catch((error) => console.error(error))
       .finally(() => setLoading(false));
   }, []);
@@ -75,13 +74,14 @@ export default function PostsPages() {
         res = await axiosinstance.post(`/api/posts/${postId}/like`);
       }
 
-      setPosts(
-        posts.map((post) => {
-          if (post.id === postId) {
-            return { ...post, likesCount: res.data.likesCount };
-          }
-          return post;
-        })
+      setPosts((prev) =>
+        Array.isArray(prev)
+          ? prev.map((post) =>
+              post.id === postId
+                ? { ...post, likesCount: res.data.likesCount }
+                : post
+            )
+          : []
       );
 
       setIsLiked({ ...isLiked, [postId]: !liked });
@@ -102,7 +102,10 @@ export default function PostsPages() {
 
     try {
       const res = await axiosinstance.get(`/api/posts/${postId}/comments`);
-      setOpenComments({ ...openComments, [postId]: res.data });
+      setOpenComments({
+        ...openComments,
+        [postId]: Array.isArray(res.data) ? res.data : [],
+      });
     } catch (error) {
       console.error(error);
     }
@@ -127,29 +130,19 @@ export default function PostsPages() {
 
       setCommentText({ ...commentText, [postId]: "" });
 
-      setPosts(
-        posts.map((post) => {
-          if (post.id === postId) {
-            return { ...post, commentsCount: (post.commentsCount || 0) + 1 };
-          }
-          return post;
-        })
+      setPosts((prev) =>
+        Array.isArray(prev)
+          ? prev.map((post) =>
+              post.id === postId
+                ? { ...post, commentsCount: (post.commentsCount || 0) + 1 }
+                : post
+            )
+          : []
       );
     } catch (error) {
       console.error(error);
     }
   };
-
-  const popularPosts = [...posts]
-    .sort((a, b) => (b.likesCount || 0) - (a.likesCount || 0))
-    .slice(0, 5);
-
-  const peopleList = [
-    { id: 1, name: "Тимур Шагивалеев", role: "Генеральный директор ОЭЗ «Алабуга»" },
-    { id: 2, name: "Эльвира Фомина", role: "Образовательный кластер «Алабуга»" },
-    { id: 3, name: "Артём Галиев", role: "Кадровое направление ОЭЗ" },
-    { id: 4, name: "Никита Пенькевич", role: "Руководитель аппарата гендиректора" },
-  ];
 
   if (loading) {
     return (
@@ -174,10 +167,10 @@ export default function PostsPages() {
             </button>
           </div>
 
-          {posts.length === 0 ? (
+          {!Array.isArray(posts) || posts.length === 0 ? (
             <p className="status-text">Постов пока нет</p>
           ) : (
-            posts.map((post) => (
+            posts?.map((post) => (
               <article
                 key={post.id}
                 className="post-card"
@@ -221,11 +214,11 @@ export default function PostsPages() {
                     className="comments-section"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {openComments[post.id].length === 0 ? (
+                    {openComments[post.id]?.length === 0 ? (
                       <p className="comments-empty">Комментариев пока нет</p>
                     ) : (
                       <div className="comments-list">
-                        {openComments[post.id].map((comment) => (
+                        {openComments[post.id]?.map((comment) => (
                           <div key={comment.id} className="comment-item">
                             <div className="comment-header">
                               <div className="avatar avatar--small">
@@ -275,12 +268,11 @@ export default function PostsPages() {
             ))
           )}
         </div>
-       <aside className="sidebar-column">
-        <PopularPosts posts={posts} />
-        <AlabugaPeople />
-      </aside>
+        <aside className="sidebar-column">
+          <PopularPosts posts={posts} />
+          <AlabugaPeople />
+        </aside>
       </div>
     </div>
   );
 }
-
