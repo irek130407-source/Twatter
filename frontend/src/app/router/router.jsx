@@ -7,6 +7,7 @@ import RegisterPage from "../../pages/RegisterPage";
 import AuthPage from "../../pages/AuthPage";
 import ProfilePage from "../../pages/ProfilePage";
 import AuthProvider from "../../features/AuthProvider/provider/AuthProvider";
+import Guard from "../../features/Guard/Guard";
 
 const router = createBrowserRouter([
   {
@@ -24,15 +25,15 @@ const router = createBrowserRouter([
       },
       {
         path: "/register",
-        element: <RegisterPage />,
+        element: <Guard accessRoles={['guest']}><RegisterPage /></Guard>,
       },
       {
         path: "/login",
-        element: <AuthPage />,
+        element: <Guard accessRoles={['guest']}><AuthPage /></Guard>,
       },
       {
         path: "/profile",
-        element: <ProfilePage />,
+        element: <Guard accessRoles={['user']}><ProfilePage /></Guard>,
       },
     ],
   },
