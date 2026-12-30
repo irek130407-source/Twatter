@@ -19,5 +19,8 @@
   "devDependencies": {
     "nodemon": "^3.0.2"
   },
-  "license": "ISC"
+  "license": "ISC",
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  }
 }
