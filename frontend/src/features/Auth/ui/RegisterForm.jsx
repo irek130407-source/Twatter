@@ -6,10 +6,12 @@ import { registerSchema } from '../model/RegisterShema';
 import { axiosinstance } from '../../../shared/axiosInstance/axiosInstance';
 import { authStorage } from '../../../shared/lib/storage/authStorage';
 import { useState } from 'react';
+import { useAuth } from '../../AuthProvider/context/AuthContext';
 
 function RegisterForm() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { setActualyUser } = useAuth()
 
   const {
     register,
@@ -30,7 +32,7 @@ function RegisterForm() {
         accessToken: res.data.accessToken,
         refreshToken: res.data.refreshToken,
       });
-      authStorage.setUser(res.data.user);
+      setActualyUser(res.data.user);
       navigate('/');
     } catch (err) {
       setError(err.message);
