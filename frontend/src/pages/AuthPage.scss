@@ -1,0 +1,137 @@
+@use '../shared/abstracts' as *;
+#root:has(> main > .auth) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: $color-bg;
+
+  > main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: clamp(24px, 5vh, 60px) 16px;
+    box-sizing: border-box;
+  }
+}
+
+.auth {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid $color-line;
+  border-radius: 20px;
+  background: $color-panel;
+  box-shadow: 0 16px 48px #0003;
+  color-scheme: dark;
+  color: $color-text;
+  font: 400 15px/1.5 $font-family;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0 0 24px;
+    font-size: clamp(22px, 5vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  form,
+  label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  form {
+    gap: 18px;
+  }
+
+  label {
+    gap: 7px;
+    font-weight: 500;
+  }
+
+  input,
+  .primary {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  input {
+    color: $color-text;
+    caret-color: $color-accent;
+    background: $color-bg;
+    border: 1px solid #373b50;
+
+    &:hover {
+      border-color: $color-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.16);
+    }
+  }
+
+  [role='alert'] {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #ff849936;
+    border-radius: 10px;
+    background: #ff849914;
+    color: #ff9caf;
+    font-size: 14px;
+  }
+
+  .primary {
+    margin-top: 4px;
+    border: 0;
+    background: $color-primary;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #5266d6;
+    }
+
+    &:active:not(:disabled) {
+      background: #384ba8;
+    }
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+  }
+
+  > a {
+    display: block;
+    margin: 12px auto -8px;
+    padding-block: 11px;
+    text-align: center;
+    color: $color-accent;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+}

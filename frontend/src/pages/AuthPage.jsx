@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./AuthPage.scss"
 
 async function loginRequest(body) {
   const base = document.querySelector("meta[name=api]")?.content || "";

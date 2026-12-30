@@ -1,109 +1,149 @@
 @use '../../../shared/abstracts' as *;
 
+// Фон и центрирование только на странице регистрации.
+#root:has(> main > div > .register-form) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: $color-bg;
+
+  > main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: clamp(16px, 4vh, 40px) 16px;
+
+    > div {
+      width: 100%;
+      min-width: 0;
+      margin: auto;
+    }
+
+    box-sizing: border-box;
+  }
+}
+
 .register-form {
-  @include flex-column;
   box-sizing: border-box;
-  width: min(420px, 92%);
-  margin: 8vh auto;
-  padding: clamp(16px, 5vw, 24px);
-  color-scheme: dark;
-  background: $color-panel;
+  @include flex-column;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
   border: 1px solid $color-line;
-  border-radius: 16px;
+  border-radius: 20px;
+  background: $color-panel;
+  box-shadow: 0 16px 48px #0003;
+  color-scheme: dark;
   color: $color-text;
-  font-family: $font-family;
-  font-size: $font-size-base;
-  line-height: 1.48;
+  font: 400 15px/1.5 $font-family;
+  overflow-wrap: anywhere;
 
   h2 {
-    margin: 0;
-    font-size: $font-size-h2;
+    margin: 0 0 6px;
+    font-size: clamp(22px, 5vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
   }
 
   label {
-    margin: 14px 0 5px;
+    margin: 14px 0 6px;
+    font-weight: 500;
+  }
+
+  input,
+  button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
   }
 
   input {
-    min-width: 0;
-    padding: 11px;
+    color: $color-text;
+    caret-color: $color-accent;
     background: $color-bg;
-    border: 1px solid $color-line;
-    border-radius: 10px;
-    color: inherit;
-    font: inherit;
-    font-size: 16px;
-    transition: border-color 0.15s;
-
-    &::placeholder {
-      color: $color-muted;
-    }
+    border: 1px solid #373b50;
 
     &:hover {
       border-color: $color-muted;
     }
 
     &:focus {
+      outline: none;
       border-color: $color-accent;
-      outline: 1px solid $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.16);
     }
+  }
 
-    &:has(+ p:not(.register-form__error)) {
-      border-color: #ff8499;
-    }
+  input::placeholder {
+    color: $color-muted;
+  }
+
+  input:has(+ p:not(.register-form__error)) {
+    border-color: #ff8499;
+    box-shadow: 0 0 0 3px #ff849914;
   }
 
   p {
     margin: 5px 0 0;
-    color: #ff8499;
-    font-size: 13px;
-    overflow-wrap: anywhere;
+    color: #ff9caf;
+    font-size: 14px;
   }
 
-  .register-form__error {
-    margin-top: 14px;
+  &__error {
+    margin-top: 16px;
     padding: 10px 12px;
+    border: 1px solid #ff849936;
     border-radius: 10px;
     background: #ff849914;
   }
 
-  button:focus-visible,
-  a:focus-visible {
-    outline: 2px solid $color-accent;
-    outline-offset: 3px;
-  }
-
   button {
-    @include flex-center;
-    margin: 18px 0;
-    padding: 9px 16px;
-    background: $color-primary;
+    margin-top: 22px;
     border: 0;
-    border-radius: 10px;
+    background: $color-primary;
     color: white;
-    font: inherit;
-    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
 
     &:hover:not(:disabled) {
-      background: #536ae1;
+      background: #5266d6;
+    }
+
+    &:active:not(:disabled) {
+      background: #384ba8;
     }
 
     &:disabled {
-      opacity: 0.55;
       cursor: wait;
+      opacity: 0.65;
     }
   }
 
-  a {
-    align-self: flex-start;
+  > a {
+    display: block;
+    margin: 12px auto -8px;
+    padding-block: 11px;
+    text-align: center;
     color: $color-accent;
     text-decoration: none;
+    font-weight: 500;
 
     &:hover {
-      color: white;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
   }
 }
