@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.10.0",
+    "@hookform/resolvers": "^7.0.40",
     "axios": "^1.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
