@@ -1,10 +1,13 @@
-$color-bg: #101118;
-$color-panel: #191b26;
-$color-line: #2a2d3d;
-$color-text: #f5f6ff;
-$color-muted: #a1a7be;
-$color-accent: #94a5ff;
+$color-bg: light-dark(#f3f5fc, #101118);
+$color-panel: light-dark(#fff, #191b26);
+$color-line: light-dark(#dce1ef, #2a2d3d);
+$color-control: light-dark(#edf0fc, #25283a);
+$color-control-border: light-dark(#c1c9df, #373b50);
+$color-text: light-dark(#191b26, #f5f6ff);
+$color-muted: light-dark(#58617b, #a1a7be);
+$color-accent: light-dark(#394fb9, #94a5ff);
 $color-primary: #465bc4;
+$color-error: light-dark(#b32343, #ff9caf);
 
 $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 $font-size-base: 15px;

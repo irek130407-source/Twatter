@@ -79,7 +79,7 @@
   height: 40px;
   border-radius: 50%;
   background: linear-gradient(135deg, $color-primary, $color-accent);
-  color: $color-text;
+  color: white;
   font-weight: 700;
   font-size: 14px;
   flex-shrink: 0;
@@ -140,12 +140,12 @@
   transition: all 0.15s ease;
 
   &:hover {
-    background-color: rgba($color-accent, 0.12);
+    background-color: color-mix(in srgb, $color-accent 12%, transparent);
     color: $color-text;
   }
 
   &.liked {
-    color: #f43f5e;
+    color: light-dark(#c82344, #f43f5e);
   }
 }
 
@@ -223,7 +223,7 @@
 
   button {
     background-color: $color-primary;
-    color: $color-text;
+    color: white;
     border: none;
     border-radius: 10px;
     padding: 10px 16px;

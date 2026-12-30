@@ -1,32 +1,15 @@
 @use '../shared/abstracts' as *;
-#root:has(> main > .auth) {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: $color-bg;
-
-  > main {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    padding: clamp(24px, 5vh, 60px) 16px;
-    box-sizing: border-box;
-  }
-}
 
 .auth {
   box-sizing: border-box;
   width: 100%;
   max-width: 420px;
   min-width: 0;
-  margin: auto;
   padding: clamp(20px, 5vw, 32px);
   border: 1px solid $color-line;
   border-radius: 20px;
   background: $color-panel;
-  box-shadow: 0 16px 48px #0003;
-  color-scheme: dark;
+  box-shadow: 0 16px 48px light-dark(#19276014, #0003);
   color: $color-text;
   font: 400 15px/1.5 $font-family;
   overflow-wrap: anywhere;
@@ -70,7 +53,7 @@
     color: $color-text;
     caret-color: $color-accent;
     background: $color-bg;
-    border: 1px solid #373b50;
+    border: 1px solid $color-control-border;
 
     &:hover {
       border-color: $color-muted;
@@ -79,7 +62,7 @@
     &:focus {
       outline: none;
       border-color: $color-accent;
-      box-shadow: 0 0 0 3px rgba($color-accent, 0.16);
+      box-shadow: 0 0 0 3px color-mix(in srgb, $color-accent 16%, transparent);
     }
   }
 
@@ -89,7 +72,7 @@
     border: 1px solid #ff849936;
     border-radius: 10px;
     background: #ff849914;
-    color: #ff9caf;
+    color: $color-error;
     font-size: 14px;
   }
 

@@ -8,13 +8,17 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: $color-bg;
     color: $color-text;
     font-family: $font-family;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 76px;
     accent-color: $color-primary;
+
+    &[data-theme='dark'] {
+      color-scheme: dark;
+    }
   }
 
   body {
@@ -24,8 +28,20 @@
   }
 
   #root {
+    @include flex-column;
     min-height: 100vh;
     min-height: 100dvh;
+  }
+
+  #root > main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1;
+  }
+
+  .auth-page {
+    @include flex-center;
+    padding: clamp(16px, 4vh, 40px) 16px;
   }
 
   main {

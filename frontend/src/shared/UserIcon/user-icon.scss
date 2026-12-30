@@ -1,3 +1,5 @@
+@use '../abstracts' as *;
+
 .user-logout-icon {
     display: flex;
     align-items: center;
@@ -5,14 +7,11 @@
     width: 42px;
     height: 42px;
     margin: 0;
-    background: #25283a;
-    border: 1px solid #383d55;
+    background: $color-control;
+    border: 1px solid $color-control-border;
     border-radius: 50%;
     cursor: pointer;
     transition: border-color 160ms ease;
 
-    div {
-        object-fit: contain;
-        filter: brightness(0) invert(90%);
-    }
+    color: $color-text;
 }
