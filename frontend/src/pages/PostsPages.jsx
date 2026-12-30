@@ -5,10 +5,11 @@ import { useAuth } from "../features/AuthProvider/context/AuthContext";
 import { PopularPosts } from "../widgets/PopularPost/PopularPost";
 import { AlabugaPeople } from "../widgets/AlabugaPeople/AlabugaPeople";
 import "./PostsPages.scss";
+import Loader from "../shared/ui/Loader/Loader";
 
 export default function PostsPages() {
   const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [isLiked, setIsLiked] = useState({});
   const [openComments, setOpenComments] = useState({});
   const [commentText, setCommentText] = useState({});
@@ -25,7 +26,7 @@ export default function PostsPages() {
     } catch (error) {
       console.error(error);
     } finally {
-      setLoading(false);
+      setIsLoading(false)
     }
   };
 
@@ -34,7 +35,7 @@ export default function PostsPages() {
       .get("/api/posts")
       .then((res) => setPosts(Array.isArray(res.data) ? res.data : []))
       .catch((error) => console.error(error))
-      .finally(() => setLoading(false));
+      .finally(() => setIsLoading(false));
   }, []);
 
   const getInitials = (name) => {
@@ -79,9 +80,9 @@ export default function PostsPages() {
           ? prev.map((post) =>
               post.id === postId
                 ? { ...post, likesCount: res.data.likesCount }
-                : post
+                : post,
             )
-          : []
+          : [],
       );
 
       setIsLiked({ ...isLiked, [postId]: !liked });
@@ -135,22 +136,16 @@ export default function PostsPages() {
           ? prev.map((post) =>
               post.id === postId
                 ? { ...post, commentsCount: (post.commentsCount || 0) + 1 }
-                : post
+                : post,
             )
-          : []
+          : [],
       );
     } catch (error) {
       console.error(error);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="posts-wrapper">
-        <p className="status-text">Загрузка ленты...</p>
-      </div>
-    );
-  }
+  if (isLoading) return <Loader />;
 
   return (
     <div className="posts-wrapper">
@@ -180,7 +175,9 @@ export default function PostsPages() {
                   <div className="avatar">{getInitials(post.author?.name)}</div>
                   <div className="author-info">
                     <span className="author-name">{post.author?.name}</span>
-                    <span className="post-date">{formatDate(post.createdAt)}</span>
+                    <span className="post-date">
+                      {formatDate(post.createdAt)}
+                    </span>
                   </div>
                 </div>
                 <p className="post-content">{post.content}</p>
