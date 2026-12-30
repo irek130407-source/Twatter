@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { axiosinstance } from "../shared/axiosInstance/axiosInstance";
 import "./ProfilePage.scss";
 import Loader from "../shared/ui/Loader/Loader";
+import UserAvatar from "../shared/ui/UserAvatar/UserAvatar";
 
 const formatDate = (isoString) => {
   if (!isoString) return "—";
@@ -28,8 +29,6 @@ function ProfilePage() {
     }
   }, []);
 
-  const initial = user?.name ? user.name[0].toUpperCase() : "?";
-
   if (isLoading) return <Loader />;
 
   return (
@@ -50,7 +49,7 @@ function ProfilePage() {
 
             <div className="profile-page__body">
               <div className="profile-page__header">
-                <div className="profile-page__avatar">{initial}</div>
+                <UserAvatar name={user.name} large />
                 <span className="profile-page__badge">Участник Твабуги</span>
               </div>
 

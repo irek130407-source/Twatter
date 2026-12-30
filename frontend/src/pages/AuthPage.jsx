@@ -40,38 +40,40 @@ export default function AuthPage() {
   }
 
   return (
-    <article className="auth">
-      <h2>Вход в Твабугу</h2>
+    <div className="auth-page">
+      <article className="auth">
+        <h2>Вход в Твабугу</h2>
 
-      <form onSubmit={onSubmit}>
-        <label>
-          Электронная почта
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        </label>
+        <form onSubmit={onSubmit}>
+          <label>
+            Электронная почта
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+          </label>
 
-        <label>
-          Пароль
-          <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-        </label>
+          <label>
+            Пароль
+            <input
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
+          </label>
 
-        {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{error}</p>}
 
-        <button className="primary" disabled={busy}>
-          {busy ? "Входим..." : "Войти"}
-        </button>
-      </form>
+          <button className="primary" disabled={busy}>
+            {busy ? "Входим..." : "Войти"}
+          </button>
+        </form>
 
-      <Link to="/register">Зарегистрироваться</Link>
-    </article>
+        <Link to="/register">Зарегистрироваться</Link>
+      </article>
+    </div>
   );
 }

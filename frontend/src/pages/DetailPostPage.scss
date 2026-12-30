@@ -100,7 +100,7 @@
 
   &:hover {
     color: $color-accent;
-    background-color: rgba($color-accent, 0.1);
+    background-color: color-mix(in srgb, $color-accent 10%, transparent);
   }
 }
 .detail-comments {
@@ -167,7 +167,7 @@
   @include flex;
   gap: 6px;
   background-color: $color-primary;
-  color: $color-text;
+  color: white;
   border: none;
   border-radius: 20px;
   padding: 8px 18px;

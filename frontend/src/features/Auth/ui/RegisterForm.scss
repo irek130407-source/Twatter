@@ -1,42 +1,16 @@
 @use '../../../shared/abstracts' as *;
 
-// Фон и центрирование только на странице регистрации.
-#root:has(> main > div > .register-form) {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: $color-bg;
-
-  > main {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    padding: clamp(16px, 4vh, 40px) 16px;
-
-    > div {
-      width: 100%;
-      min-width: 0;
-      margin: auto;
-    }
-
-    box-sizing: border-box;
-  }
-}
-
 .register-form {
   box-sizing: border-box;
   @include flex-column;
   width: 100%;
   max-width: 420px;
   min-width: 0;
-  margin: auto;
   padding: clamp(20px, 5vw, 32px);
   border: 1px solid $color-line;
   border-radius: 20px;
   background: $color-panel;
-  box-shadow: 0 16px 48px #0003;
-  color-scheme: dark;
+  box-shadow: 0 16px 48px light-dark(#19276014, #0003);
   color: $color-text;
   font: 400 15px/1.5 $font-family;
   overflow-wrap: anywhere;
@@ -69,7 +43,7 @@
     color: $color-text;
     caret-color: $color-accent;
     background: $color-bg;
-    border: 1px solid #373b50;
+    border: 1px solid $color-control-border;
 
     &:hover {
       border-color: $color-muted;
@@ -78,7 +52,7 @@
     &:focus {
       outline: none;
       border-color: $color-accent;
-      box-shadow: 0 0 0 3px rgba($color-accent, 0.16);
+      box-shadow: 0 0 0 3px color-mix(in srgb, $color-accent 16%, transparent);
     }
   }
 
@@ -87,13 +61,13 @@
   }
 
   input:has(+ p:not(.register-form__error)) {
-    border-color: #ff8499;
+    border-color: light-dark(#c82344, #ff8499);
     box-shadow: 0 0 0 3px #ff849914;
   }
 
   p {
     margin: 5px 0 0;
-    color: #ff9caf;
+    color: $color-error;
     font-size: 14px;
   }
 
