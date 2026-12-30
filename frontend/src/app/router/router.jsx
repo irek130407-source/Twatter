@@ -6,11 +6,12 @@ import DetailPostPage from "../../pages/DetailPostPage";
 import RegisterPage from "../../pages/RegisterPage";
 import AuthPage from "../../pages/AuthPage";
 import ProfilePage from "../../pages/ProfilePage";
+import AuthProvider from "../../features/AuthProvider/provider/AuthProvider";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Layout />,
+    element: <AuthProvider><Layout /></AuthProvider>,
     errorElement: <NotFoundPage />,
     children: [
       {

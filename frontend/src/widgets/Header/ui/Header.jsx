@@ -6,8 +6,6 @@ import UserIcon from '../../../shared/UserIcon/UsereIcon'
 function Header() {
     const { logOut, user } = useAuth()
     const navigate = useNavigate()
-    console.log(user);
-    
 
     return (
         <>
@@ -45,7 +43,6 @@ function Header() {
                                 </>
                             )
                         }
-
                     </div>
                 </div>
             </header>
