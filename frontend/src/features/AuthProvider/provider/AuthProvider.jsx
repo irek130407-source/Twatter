@@ -6,7 +6,7 @@ function AuthProvider({ children }) {
     const [user, setUser] = useState(authStorage.getUser)
     
     useEffect(() => [
-        setUser(() => authStorage.getUser)
+        setUser(() => authStorage.getUser())
     ], [])
     
     const setActualyUser = (user) => {
@@ -17,8 +17,14 @@ function AuthProvider({ children }) {
         authStorage.setUser(user)
         setUser(user)
     }
+
+    const logOut = async () => {
+        authStorage.clear()
+        setActualyUser({ role: 'guest' })
+    }
     
     const value = {
+        logOut,
         setActualyUser,
         user
     }

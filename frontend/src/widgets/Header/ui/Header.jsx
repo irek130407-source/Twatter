@@ -2,10 +2,13 @@ import React from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../../../features/AuthProvider/context/AuthContext'
 import '../style/header.scss'
+import UserIcon from '../../../shared/UserIcon/UsereIcon'
 
 function Header() {
-    const { user } = useAuth()
+    const { logOut, user } = useAuth()
     const navigate = useNavigate()
+    console.log(user);
+    
 
     return (
         <>
@@ -19,7 +22,7 @@ function Header() {
                         <ul className='nav-bar__list'>
                             <li><NavLink to={'/'} className={({ isActive }) => (isActive ? 'nav-link nav-link_active' : 'nav-link')}>Home</NavLink></li>
                             {
-                                user?.role === 'user' && (
+                                user?.role === 'guest' && (
                                     <>
                                         <li><NavLink to={'/register'} className={({ isActive }) => (isActive ? 'nav-link nav-link_active' : 'nav-link')}>Register</NavLink></li>
                                         <li><NavLink to={'/login'} className={({ isActive }) => (isActive ? 'nav-link nav-link_active' : 'nav-link')}>Login</NavLink></li>
@@ -29,10 +32,21 @@ function Header() {
                         </ul>
                     </nav>
                     <div className='profile-bar'>
-                        <button className='logout'>Выйти</button>
-                        <figure className='profile-bar__icon' onClick={() => navigate('/profile')}>
-                            <img src="./user.svg" alt="user" />
-                        </figure>
+                        {
+                            user?.role === 'user' ? (
+                                <>
+                                    <button className='logout' onClick={() => logOut()}>Выйти</button>
+                                    <figure className='profile-bar__icon' onClick={() => navigate('/profile')}>
+                                        <img src="./user.svg" alt="user" />
+                                    </figure>
+                                </>
+                            ) : (
+                                <>
+                                    <UserIcon />
+                                </>
+                            )
+                        }
+
                     </div>
                 </div>
             </header>
